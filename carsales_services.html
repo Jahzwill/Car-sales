@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services – CruiseAutos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #c2410c;           /* signature orange-red */
+      --primary-dark: #9a3412;
+      --dark: #0a0a0c;
+      --surface: #111316;
+      --surface-2: #181b20;
+      --text: #e5e7eb;
+      --text-light: #9ca3af;
+      --accent: #f59e0b;
+      --glass: rgba(24, 27, 32, 0.65);
+      --border: rgba(255,255,255,0.07);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ────────────────────────────────────────────────
+       Header (consistent across site)
+    ──────────────────────────────────────────────── */
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      background: rgba(10,10,12,0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.35s ease;
+    }
+
+    header.scrolled {
+      background: rgba(10,10,12,0.94);
+      padding: 0.9rem 5%;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    }
+
+    nav {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.3rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: white;
+    }
+
+    .btn {
+      padding: 0.8rem 1.9rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.32s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(194,65,12,0.28);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* ────────────────────────────────────────────────
+       Services Hero
+    ──────────────────────────────────────────────── */
+    .services-hero {
+      height: 90vh;
+      min-height: 720px;
+      background: linear-gradient(135deg, rgba(10,10,12,0.88), rgba(28,16,8,0.75)),
+                  url('https://images.unsplash.com/photo-1502877338535-766e3a6052c5?w=1600') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .services-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 80%, rgba(194,65,12,0.12), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 920px;
+      padding: 0 5%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.8rem, 10vw, 7rem);
+      line-height: 0.94;
+      margin-bottom: 1.6rem;
+      background: linear-gradient(90deg, #f3f4f6, var(--primary), #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-content p {
+      font-size: 1.38rem;
+      color: #d1d5db;
+      max-width: 760px;
+      margin: 0 auto 2.8rem;
+    }
+
+    /* ────────────────────────────────────────────────
+       Services Grid
+    ──────────────────────────────────────────────── */
+    .services-section {
+      padding: 10rem 5% 8rem;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      margin-bottom: 5rem;
+      color: white;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2.4rem;
+    }
+
+    .service-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+      position: relative;
+    }
+
+    .service-card:hover {
+      transform: translateY(-16px) scale(1.02);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.55),
+                  0 0 0 1px rgba(194,65,12,0.18) inset;
+      border-color: rgba(194,65,12,0.35);
+    }
+
+    .service-icon {
+      font-size: 3.8rem;
+      margin-bottom: 1.8rem;
+      color: var(--primary);
+      display: inline-block;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    .service-content {
+      padding: 3rem 2.4rem 3.2rem;
+      text-align: center;
+    }
+
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      margin-bottom: 1.2rem;
+      color: white;
+    }
+
+    .service-desc {
+      color: var(--text-light);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .service-features {
+      text-align: left;
+      margin: 1.8rem 0 2.4rem;
+      padding-left: 1.8rem;
+    }
+
+    .service-features li {
+      margin-bottom: 0.9rem;
+      position: relative;
+      color: #d1d5db;
+    }
+
+    .service-features li::before {
+      content: "→";
+      color: var(--primary);
+      position: absolute;
+      left: -1.6rem;
+      font-weight: bold;
+    }
+
+    /* ────────────────────────────────────────────────
+       CTA Banner
+    ──────────────────────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, #1a0f0a, #2a1a0f);
+      padding: 7rem 5%;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .cta-banner p {
+      font-size: 1.25rem;
+      color: #d1d5db;
+      max-width: 720px;
+      margin: 0 auto 2.8rem;
+    }
+
+    /* Footer (minimal) */
+    footer {
+      background: var(--surface);
+      padding: 4rem 5% 2.5rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .services-grid { gap: 2rem; }
+      .section-title { font-size: 3.2rem; }
+    }
+
+    @media (max-width: 768px) {
+      .services-hero { height: 80vh; min-height: 640px; }
+      .hero-content h1 { font-size: 4.8rem; }
+      .services-section { padding: 7rem 5% 6rem; }
+      .nav-links { gap: 1.8rem; font-size: 0.96rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <nav>
+      <a href="index.html" class="logo">CruiseAutos</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="services-hero">
+    <div class="hero-content">
+      <h1>Premium Automotive Services</h1>
+      <p>Elevated ownership experience — from tailored financing to concierge maintenance and exclusive detailing.</p>
+      <a href="#services" class="btn btn-primary" style="font-size:1.18rem; padding:1.1rem 3rem;">Explore Services</a>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="services-section" id="services">
+    <h2 class="section-title">Our Signature Services</h2>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-content">
+          <div class="service-icon">★</div>
+          <h3 class="service-title">Elite Financing & Leasing</h3>
+          <p class="service-desc">Competitive rates, flexible terms, and personalized finance packages — new, used & exotics.</p>
+          <ul class="service-features">
+            <li>Zero-down options on select models</li>
+            <li>Balloon & PCP structures</li>
+            <li>Pre-approval in under 60 minutes</li>
+            <li>Exclusive rates for returning clients</li>
+          </ul>
+          <a href="financing.html" class="btn btn-primary">Get Pre-Approved</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-content">
+          <div class="service-icon">🛠️</div>
+          <h3 class="service-title">Concierge Maintenance</h3>
+          <p class="service-desc">White-glove service at your home or office — factory-trained technicians, OEM parts only.</p>
+          <ul class="service-features">
+            <li>Mobile servicing within Lagos</li>
+            <li>Complimentary collection & delivery</li>
+            <li>Digital service history & reminders</li>
+            <li>Priority booking for high-demand slots</li>
+          </ul>
+          <a href="book-service.html" class="btn btn-primary">Book Service</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-content">
+          <div class="service-icon">✨</div>
+          <h3 class="service-title">Ceramic & PPF Protection</h3>
+          <p class="service-desc">World-class paint protection film, ceramic coating & window tinting — long-term showroom finish.</p>
+          <ul class="service-features">
+            <li>10+ year ceramic packages</li>
+            <li>Self-healing PPF options</li>
+            <li>Full front-end & full-vehicle coverage</li>
+            <li>Interior leather & fabric protection</li>
+          </ul>
+          <a href="protection.html" class="btn btn-primary">Get Quote</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-content">
+          <div class="service-icon">🔄</div>
+          <h3 class="service-title">Trade-In & Upgrade Program</h3>
+          <p class="service-desc">Fast, fair, no-haggle valuations — trade any vehicle toward your next dream car.</p>
+          <ul class="service-features">
+            <li>Instant online valuation tool</li>
+            <li>72-hour price-lock guarantee</li>
+            <li>Buy-back protection on new purchases</li>
+            <li>Seamless paperwork & transfer</li>
+          </ul>
+          <a href="trade-in.html" class="btn btn-primary">Value My Car</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta-banner">
+    <h2>Ready for the Ultimate Ownership Experience?</h2>
+    <p>Contact our concierge team today for personalized service recommendations.</p>
+    <a href="contact.html" class="btn btn-primary" style="font-size:1.2rem; padding:1.2rem 3.2rem;">Schedule Consultation</a>
+  </section>
+
+  <footer>
+    <p>© 2026 CruiseAutos. Premium Automotive Experiences.</p>
+  </footer>
+
+  <script>
+    // Minimal scroll header effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 80);
+    });
+  </script>
+
+</body>
+</html>

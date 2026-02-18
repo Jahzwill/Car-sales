@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sell Your Car — Modern Section</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --dark: #0f172a;
+      --gray: #334155;
+      --light: #f8fafc;
+      --accent: #10b981;
+      --radius: 16px;
+      --transition: all 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .sell-section {
+      padding: 140px 5% 120px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sell-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(37,99,235,0.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .sell-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 100px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sell-left h2 {
+      font-size: 3.6rem;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      margin-bottom: 1.4rem;
+      background: linear-gradient(90deg, #fff 40%, #c7d2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sell-left .subtitle {
+      font-size: 1.28rem;
+      color: #cbd5e1;
+      max-width: 520px;
+      margin-bottom: 2.8rem;
+      line-height: 1.7;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem;
+      margin-bottom: 3rem;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .benefit-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(37,99,235,0.18);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .benefit-text h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .benefit-text p {
+      font-size: 0.98rem;
+      color: #94a3b8;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2.2rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(37,99,235,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.25);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.45);
+    }
+
+    /* Right side - Form */
+    .sell-form-card {
+      background: rgba(15,23,42,0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 2.4rem 2.8rem;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .form-header h3 {
+      font-size: 1.85rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .form-header p {
+      color: #94a3b8;
+      font-size: 1.02rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 1rem 1.3rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(30,41,59,0.7);
+      color: white;
+      font-size: 1.03rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.25);
+      background: rgba(30,41,59,0.9);
+    }
+
+    .form-control::placeholder {
+      color: #64748b;
+    }
+
+    .submit-btn {
+      grid-column: 1 / -1;
+      margin-top: 1.2rem;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      color: white;
+      border: none;
+      padding: 1.25rem;
+      font-size: 1.12rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 50px rgba(59,130,246,0.45);
+    }
+
+    .privacy-note {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 1024px) {
+      .sell-container {
+        grid-template-columns: 1fr;
+        gap: 80px;
+      }
+      
+      .sell-left h2 {
+        font-size: 3.1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sell-section {
+        padding: 100px 5% 80px;
+      }
+      
+      .sell-left h2 {
+        font-size: 2.6rem;
+      }
+      
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="sell-section" id="sell-your-car">
+  <div class="sell-container">
+
+    <div class="sell-left">
+      <h2>CruiseAutos<br/>Car Auction</h2>
+      <p class="subtitle">
+        Get the best possible price in under 48 hours — no haggling, no hidden fees, no stress.
+      </p>
+
+      <div class="benefits">
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fas fa-rupee-sign"></i></div>
+          <div class="benefit-text">
+            <h4>Top market price</h4>
+            <p>Real-time valuation based on thousands of recent sales</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="benefit-text">
+            <h4>Fast & free</h4>
+            <p>Most cars sold within 24–48 hours — payment on collection</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fa-brands fa-creative-commons-zero"></i></div>
+          <div class="benefit-text">
+            <h4>Zero fees</h4>
+            <p>No admin, advertising or commission charges</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon"><i class="fas fa-car-side"></i></div>
+          <div class="benefit-text">
+            <h4>Free collection</h4>
+            <p>We come to you — anywhere in Lagos & surrounding areas</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-buttons">
+        <a href="#sell-form" class="btn btn-primary">Get My Free Valuation →</a>
+        <a href="#" class="btn btn-outline">See Recent Sales</a>
+      </div>
+    </div>
+
+    <!-- Right side form -->
+    <div class="sell-form-card" id="sell-form">
+      <div class="form-header">
+        <h3>Get your free valuation in 60 seconds</h3>
+        <p>No login • No obligation • No spam</p>
+      </div>
+
+      <form id="sellCarForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstName">First name</label>
+            <input type="text" id="firstName" class="form-control" placeholder="Aisha" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" class="form-control" placeholder="0803 XXX XXXX" required>
+          </div>
+
+          <div class="form-group full">
+            <label for="carMake">Make</label>
+            <input type="text" id="carMake" class="form-control" placeholder="e.g. Toyota, Honda, Mercedes" required>
+          </div>
+
+          <div class="form-group full">
+            <label for="carModel">Model</label>
+            <input type="text" id="carModel" class="form-control" placeholder="e.g. Camry, Civic, GLE 450" required>
+          </div>
+
+          <div class="form-group">
+            <label for="year">Year</label>
+            <input type="number" id="year" class="form-control" placeholder="2020" min="1990" max="2026" required>
+          </div>
+
+          <div class="form-group">
+            <label for="mileage">Mileage (km)</label>
+            <input type="number" id="mileage" class="form-control" placeholder="e.g. 78500" required>
+          </div>
+
+          <div class="form-group full">
+            <label for="condition">General condition</label>
+            <select id="condition" class="form-control" required>
+              <option value="" disabled selected>Select condition</option>
+              <option value="excellent">Excellent – like new</option>
+              <option value="very-good">Very Good</option>
+              <option value="good">Good</option>
+              <option value="fair">Fair – needs minor work</option>
+              <option value="needs-repair">Needs repair</option>
+            </select>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i> Get My Free Valuation Now
+          </button>
+        </div>
+
+        <div class="privacy-note">
+          Your information is secure and will never be shared.
+        </div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script>
+// Just a little form feedback (demo purposes)
+document.getElementById('sellCarForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const btn = this.querySelector('.submit-btn');
+  const originalText = btn.innerHTML;
+  
+  btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Processing...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    alert("Thank you! We'll send your personalized valuation to your phone shortly.");
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+    this.reset();
+  }, 1800);
+});
+</script>
+
+</body>
+</html>

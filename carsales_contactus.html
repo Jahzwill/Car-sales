@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us – CruiseAutos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #c2410c;
+      --primary-dark: #9a3412;
+      --dark: #0a0a0c;
+      --surface: #111316;
+      --surface-2: #181b20;
+      --text: #e5e7eb;
+      --text-light: #9ca3af;
+      --accent: #f59e0b;
+      --glass: rgba(24, 27, 32, 0.68);
+      --border: rgba(255,255,255,0.07);
+      --success: #10b981;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header ──────────────────────────────────────────────── */
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      background: rgba(10,10,12,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.4s ease;
+    }
+
+    header.scrolled {
+      background: rgba(10,10,12,0.96);
+      padding: 0.9rem 5%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    nav {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.3rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.6rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: white;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(194,65,12,0.3);
+    }
+
+    /* Contact Hero ──────────────────────────────────────────────── */
+    .contact-hero {
+      height: 85vh;
+      min-height: 680px;
+      background: linear-gradient(145deg, rgba(10,10,12,0.9), rgba(28,16,8,0.78)),
+        url('https://images.unsplash.com/photo-1502877338535-766e3a6052c5?w=1600&auto=format&fit=crop') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .contact-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(194,65,12,0.14), transparent 65%);
+    }
+
+    .hero-content {
+      max-width: 880px;
+      padding: 0 5%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 11vw, 7.5rem);
+      line-height: 0.92;
+      margin-bottom: 1.6rem;
+      background: linear-gradient(90deg, #f3f4f6, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.4rem;
+      color: #d1d5db;
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* Contact Section ──────────────────────────────────────────────── */
+    .contact-main {
+      padding: 9rem 5% 10rem;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info {
+      padding: 2rem 0;
+    }
+
+    .info-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      margin-bottom: 2rem;
+      color: white;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.4rem;
+      margin-bottom: 2.2rem;
+      font-size: 1.08rem;
+    }
+
+    .info-icon {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-top: 0.3rem;
+    }
+
+    .info-text strong {
+      color: white;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .info-text a {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .info-text a:hover {
+      color: var(--primary);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .social-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--text-light);
+      transition: all 0.3s;
+    }
+
+    .social-icon:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Form ──────────────────────────────────────────────── */
+    .contact-form {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 3.5rem 3rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      margin-bottom: 2.2rem;
+      color: white;
+    }
+
+    .form-group {
+      margin-bottom: 1.8rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.7rem;
+      font-weight: 500;
+      color: #d1d5db;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 1rem 1.4rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(24,27,32,0.5);
+      color: white;
+      font-size: 1.05rem;
+      transition: all 0.25s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(194,65,12,0.18);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 1.2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.35s;
+      margin-top: 1.5rem;
+    }
+
+    .form-submit:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(194,65,12,0.35);
+    }
+
+    .form-message {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-weight: 500;
+      text-align: center;
+      display: none;
+    }
+
+    .success {
+      background: rgba(16,185,129,0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16,185,129,0.3);
+    }
+
+    .error {
+      background: rgba(239,68,68,0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.3);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      padding: 4rem 5% 2.5rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .contact-hero { height: 75vh; min-height: 600px; }
+      .hero-content h1 { font-size: 5rem; }
+      .contact-main { padding: 7rem 5% 8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <nav>
+      <a href="index.html" class="logo">CruiseAutos</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="contact-hero">
+    <div class="hero-content">
+      <h1>Get in Touch</h1>
+      <p>Our concierge team is ready to assist with inquiries, appointments, valuations, and personalized vehicle recommendations.</p>
+    </div>
+  </section>
+
+  <!-- Main Contact -->
+  <section class="contact-main">
+    <div class="contact-container">
+
+      <!-- Left: Info -->
+      <div class="contact-info">
+        <h2 class="info-title">Let's Connect</h2>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>CruiseAutos Showroom</strong>
+            42 Victoria Island Way<br>
+            Lekki Phase 1, Lagos, Nigeria
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">☎</div>
+          <div class="info-text">
+            <strong>Concierge Line</strong>
+            <a href="tel:+2349080364637">+234 908 036 4637</a><br>
+            Mon–Sat: 9:00 – 19:00
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">✉</div>
+          <div class="info-text">
+            <strong>Email</strong>
+            <a href="willekpo2020@gmail.com">willekpo2020@gmail.com</a><br>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-icon">𝕏</a>
+          <a href="#" class="social-icon">📸</a>
+          <a href="#" class="social-icon">f</a>
+          <a href="#" class="social-icon">▶</a>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="contact-form">
+        <h2 class="form-title">Send us a Message</h2>
+
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your name">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="your@email.com">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+234 ...">
+          </div>
+
+          <div class="form-group">
+            <label for="inquiry">Inquiry Type</label>
+            <select id="inquiry" name="inquiry" required>
+              <option value="">Select one</option>
+              <option value="sales">Vehicle Sales / Availability</option>
+              <option value="valuation">Trade-in / Valuation</option>
+              <option value="service">Service & Maintenance</option>
+              <option value="finance">Financing & Leasing</option>
+              <option value="other">General / Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" required placeholder="How can we assist you today?"></textarea>
+          </div>
+
+          <button type="submit" class="form-submit">Send Message</button>
+
+          <div id="formMessage" class="form-message"></div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 CruiseAutos. Elevating Automotive Excellence in Lagos.</p>
+  </footer>
+
+  <script>
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // Contact form simulation
+    const form = document.getElementById('contactForm');
+    const messageEl = document.getElementById('formMessage');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Fake delay + success message
+      messageEl.style.display = 'none';
+      messageEl.className = 'form-message';
+
+      setTimeout(() => {
+        messageEl.textContent = "Thank you! Your message has been received. Our team will respond within 24 hours.";
+        messageEl.classList.add('success');
+        messageEl.style.display = 'block';
+
+        form.reset();
+
+        setTimeout(() => {
+          messageEl.style.display = 'none';
+        }, 8000);
+      }, 1200);
+    });
+  </script>
+
+</body>
+</html>
